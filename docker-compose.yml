@@ -1,0 +1,15 @@
+services:
+  web-tecnicos:
+    image: nginx:alpine
+    container_name: web-tecnicos
+    ports:
+      - "8081:80"
+    volumes:
+      - ./site:/usr/share/nginx/html
+    deploy:
+      resources:
+        limits:
+          memory: 512M    # Nginx no necesita más de esto
+        reservations:
+          memory: 128M
+    restart: always
